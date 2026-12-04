@@ -139,14 +139,14 @@ const SETTINGS = {
   // Videos from any other channel also show "In partnership with ...".
   labChannel: "Virtual Reality and Nature Lab",
 
-  // How fast 360 videos turn, in degrees per second. 3 means one full turn every 2 minutes.
-  panDegreesPerSecond: Number(params.get("pan") || 3),
+  // How fast 360 videos turn, in degrees per second. 1.5 means one full turn every 4 minutes.
+  panDegreesPerSecond: Number(params.get("pan") || 1.5),
 
   // Slight downward tilt so the horizon sits a bit above centre. 0 is level.
   pitch: Number(params.get("pitch") || -5),
 
   // Field of view. Lower is more zoomed in.
-  fov: Number(params.get("fov") || 95),
+  fov: Number(params.get("fov") || 115),
 
   shuffle: params.get("shuffle") !== "0",
   showCaption: params.get("caption") !== "0",
