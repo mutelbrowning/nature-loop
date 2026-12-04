@@ -121,7 +121,7 @@
     <div class="partner" id="partner"></div>
   </div>
 
-  <button id="sound" type="button">Sound on</button>
+  <button id="sound" type="button">🔇 Muted · click for sound</button>
 
 <script>
 /* ------------------------------------------------------------------
@@ -279,7 +279,7 @@ function pan(now) {
 // Sound button: hidden until someone moves the mouse or taps.
 function updateSoundButton() {
   if (!player || !player.isMuted) return;
-  soundBtn.textContent = player.isMuted() ? "Sound on" : "Sound off";
+  soundBtn.textContent = player.isMuted() ? "🔇 Muted · click for sound" : "🔊 Sound on · click to mute";
 }
 soundBtn.addEventListener("click", () => {
   if (!player) return;
