@@ -276,6 +276,13 @@ function wake() {
 }
 ["mousemove", "touchstart", "keydown"].forEach(ev => window.addEventListener(ev, wake));
 
+// Reload the whole page every so often so always-on screens pick up
+// playlist changes and clear any glitches. Default 12 hours; set with ?reload=6, or ?reload=0 to turn off.
+const reloadHours = Number(params.get("reload") || 12);
+if (reloadHours > 0) {
+  setTimeout(() => location.reload(), reloadHours * 60 * 60 * 1000);
+}
+
 // Press F for full screen on a TV or the iMac.
 window.addEventListener("keydown", e => {
   if (e.key === "f" || e.key === "F") {
