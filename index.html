@@ -29,12 +29,15 @@
     position: fixed; inset: 0;
     overflow: hidden;
   }
+  /* Size is set by sizePlayer() below. YouTube picks quality from the
+     player's pixel size, so it is drawn large and scaled down to fit. */
   #player {
     position: absolute;
     top: 50%; left: 50%;
     width: max(100vw, 177.78vh);
     height: max(100vh, 56.25vw);
     transform: translate(-50%, -50%);
+    transform-origin: center center;
     pointer-events: none;
     border: 0;
   }
@@ -193,7 +196,30 @@ window.onYouTubeIframeAPIReady = function () {
   });
 };
 
+// High quality: YouTube chooses resolution from how many pixels the player
+// covers, so we draw it at up to 4K internally and shrink it to fit the screen.
+// Turn off with ?hq=0 (uses less bandwidth).
+const HQ = params.get("hq") !== "0";
+function sizePlayer() {
+  const el = document.getElementById("player");
+  if (!el) return;
+  const w = window.innerWidth, h = window.innerHeight;
+  // Cover the screen at 16:9.
+  let coverW = Math.max(w, h * 16 / 9);
+  let k = 1;
+  if (HQ) {
+    const target = 3840; // 4K width
+    k = Math.max(1, Math.min(4, target / (coverW * (window.devicePixelRatio || 1))));
+  }
+  el.style.width = (coverW * k) + "px";
+  el.style.height = (coverW * 9 / 16 * k) + "px";
+  el.style.transform = "translate(-50%, -50%) scale(" + (1 / k) + ")";
+}
+window.addEventListener("resize", sizePlayer);
+
 function onReady() {
+  sizePlayer();
+  try { player.setPlaybackQuality("highres"); } catch (e) {}
   if (SETTINGS.shuffle) {
     player.setShuffle(true);
     player.playVideoAt(0);
